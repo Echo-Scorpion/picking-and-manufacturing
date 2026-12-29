@@ -1,0 +1,74 @@
+{
+  "seconds_per_m": 1,
+  "pick_s": 2,
+  "check_s": 2,
+  "tote_drop_s": 2,
+  "bench_sort_s": 8,
+  "totes": 4,
+  "orders": [
+    {
+      "id": "J1",
+      "picks_m": [
+        2,
+        8
+      ],
+      "due_s": 30
+    },
+    {
+      "id": "J2",
+      "picks_m": [
+        1,
+        6
+      ],
+      "due_s": 55
+    },
+    {
+      "id": "J3",
+      "picks_m": [
+        3,
+        9
+      ],
+      "due_s": 85
+    },
+    {
+      "id": "J4",
+      "picks_m": [
+        2,
+        10
+      ],
+      "due_s": 110
+    },
+    {
+      "id": "J5",
+      "picks_m": [
+        7,
+        8
+      ],
+      "due_s": 130
+    },
+    {
+      "id": "J6",
+      "picks_m": [
+        3,
+        4
+      ],
+      "due_s": 140
+    },
+    {
+      "id": "J7",
+      "picks_m": [
+        5,
+        9
+      ],
+      "due_s": 155
+    },
+    {
+      "id": "J8",
+      "picks_m": [
+        4,
+        10
+      ],
+      "due_s": 170
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "warehouse.v1",
+  "revision": "1",
+  "name": "Storage strategy",
+  "note": "Test the same demand and method with dedicated, frequency-based and seeded random storage.",
+  "rates": {
+    "seconds_per_m": 1,
+    "pick_s": 2,
+    "check_s": 2,
+    "tote_drop_s": 2,
+    "bench_sort_s": 2,
+    "totes": 4
+  },
+  "orders": [
+    {
+      "id": "J1",
+      "due_s": 30,
+      "lines": [
+        {"sku": "Staple", "qty": 1},
+        {"sku": "Bin 1", "qty": 1}
+      ]
+    },
+    {
+      "id": "J2",
+      "due_s": 55,
+      "lines": [
+        {"sku": "Clip", "qty": 1},
+        {"sku": "Bin 2", "qty": 1}
+      ]
+    },
+    {
+      "id": "J3",
+      "due_s": 85,
+      "lines": [
+        {"sku": "Clip", "qty": 1},
+        {"sku": "Bin 3", "qty": 1}
+      ]
+    },
+    {
+      "id": "J4",
+      "due_s": 110,
+      "lines": [
+        {"sku": "Staple", "qty": 1},
+        {"sku": "Bin 4", "qty": 1}
+      ]
+    },
+    {
+      "id": "J5",
+      "due_s": 130,
+      "lines": [
+        {"sku": "Clip", "qty": 1},
+        {"sku": "Bin 5", "qty": 1}
+      ]
+    },
+    {
+      "id": "J6",
+      "due_s": 140,
+      "lines": [
+        {"sku": "Clip", "qty": 1},
+        {"sku": "Bin 6", "qty": 1}
+      ]
+    },
+    {
+      "id": "J7",
+      "due_s": 155,
+      "lines": [
+        {"sku": "Staple", "qty": 1},
+        {"sku": "Bin 7", "qty": 1}
+      ]
+    },
+    {
+      "id": "J8",
+      "due_s": 170,
+      "lines": [
+        {"sku": "Clip", "qty": 1},
+        {"sku": "Bin 8", "qty": 1}
+      ]
+    }
+  ],
+  "layouts": {
+    "Dedicated": {
+      "locations": {
+        "Staple": 10,
+        "Clip": 9,
+        "Bin 1": 1,
+        "Bin 2": 2,
+        "Bin 3": 3,
+        "Bin 4": 4,
+        "Bin 5": 5,
+        "Bin 6": 6,
+        "Bin 7": 7,
+        "Bin 8": 8
+      }
+    },
+    "By frequency": {
+      "locations": {
+        "Staple": 10,
+        "Clip": 9,
+        "Bin 1": 1,
+        "Bin 2": 2,
+        "Bin 3": 3,
+        "Bin 4": 4,
+        "Bin 5": 5,
+        "Bin 6": 6,
+        "Bin 7": 7,
+        "Bin 8": 8
+      },
+      "storage": "abc"
+    },
+    "Random": {
+      "locations": {
+        "Staple": 10,
+        "Clip": 9,
+        "Bin 1": 1,
+        "Bin 2": 2,
+        "Bin 3": 3,
+        "Bin 4": 4,
+        "Bin 5": 5,
+        "Bin 6": 6,
+        "Bin 7": 7,
+        "Bin 8": 8
+      },
+      "storage": "random",
+      "seed": 7
+    }
+  },
+  "centers": {
+    "Line 1": {
+      "opens_s": 30,
+      "cycle_s": 20
+    }
+  }
+}

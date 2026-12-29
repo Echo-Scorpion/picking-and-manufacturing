@@ -1,0 +1,89 @@
+{
+  "schema": "warehouse.v1",
+  "revision": "1",
+  "name": "Held stock",
+  "note": "Two cartons arrive at opening. Six pieces are held, three reserved elsewhere. One piece clears after 300 modeled seconds.",
+  "rates": {
+    "seconds_per_m": 1,
+    "pick_s": 2,
+    "check_s": 2,
+    "tote_drop_s": 2,
+    "bench_sort_s": 2,
+    "totes": 4
+  },
+  "orders": [
+    {
+      "id": "K",
+      "revision": "1",
+      "due_s": 330,
+      "lines": [
+        {"sku": "Clip", "qty": 16}
+      ]
+    }
+  ],
+  "layouts": {
+    "Bench": {
+      "locations": {
+        "Clip": 13
+      }
+    }
+  },
+  "centers": {
+    "Line 1": {
+      "opens_s": 0,
+      "cycle_s": 20
+    }
+  },
+  "supply": {
+    "pack_sizes": {
+      "Clip": {
+        "box": 12
+      }
+    },
+    "events": [
+      {
+        "id": "R",
+        "kind": "receive",
+        "sku": "Clip",
+        "lot": "A",
+        "qty": 2,
+        "at_s": 0,
+        "unit": "box"
+      },
+      {
+        "id": "C",
+        "kind": "clear",
+        "sku": "Clip",
+        "lot": "A",
+        "qty": 18,
+        "at_s": 0
+      },
+      {
+        "id": "X",
+        "kind": "reserve",
+        "sku": "Clip",
+        "lot": "A",
+        "qty": 3,
+        "at_s": 0,
+        "owner": "Other"
+      },
+      {
+        "id": "Q",
+        "kind": "clear",
+        "sku": "Clip",
+        "lot": "A",
+        "qty": 1,
+        "at_s": 300
+      },
+      {
+        "id": "P",
+        "kind": "reserve",
+        "sku": "Clip",
+        "lot": "A",
+        "qty": 16,
+        "at_s": 300,
+        "owner": "K"
+      }
+    ]
+  }
+}

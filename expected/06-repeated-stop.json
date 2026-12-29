@@ -1,0 +1,35 @@
+{
+  "status": "simulated",
+  "methods": {
+    "individual": {
+      "walk_m": 4,
+      "finish_s": [
+        10,
+        16
+      ],
+      "elapsed_s": 16,
+      "late": []
+    },
+    "cluster": {
+      "walk_m": 2,
+      "finish_s": [
+        20,
+        22
+      ],
+      "elapsed_s": 22,
+      "late": []
+    },
+    "batch": {
+      "walk_m": 2,
+      "finish_s": [
+        20,
+        22
+      ],
+      "elapsed_s": 22,
+      "late": []
+    }
+  },
+  "fastest": [
+    "individual"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "seconds_per_m": 1,
+  "pick_s": 2,
+  "check_s": 2,
+  "tote_drop_s": 0,
+  "bench_sort_s": 0,
+  "totes": 4,
+  "orders": [
+    {
+      "id": "J1",
+      "picks_m": [
+        10
+      ],
+      "due_s": 30
+    }
+  ]
+}

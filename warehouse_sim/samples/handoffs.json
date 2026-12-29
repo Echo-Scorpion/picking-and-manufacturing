@@ -1,0 +1,25 @@
+{
+  "schema": "warehouse.handoffs.v1",
+  "revision": "1",
+  "as_of_s": 400,
+  "confirmations": [
+    {
+      "id": "H1",
+      "order": "K",
+      "revision": "1",
+      "center": "Line 1",
+      "allocated_s": 300,
+      "checked_s": 328,
+      "delivered_s": 330,
+      "known_s": 331,
+      "passed": true,
+      "lots": [
+        {
+          "sku": "Clip",
+          "lot": "A",
+          "qty": 16
+        }
+      ]
+    }
+  ]
+}

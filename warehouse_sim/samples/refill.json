@@ -1,0 +1,71 @@
+{
+  "schema": "warehouse.v1",
+  "revision": "1",
+  "name": "Replenishment",
+  "note": "A dedicated worker moves released back stock to a pick face across a shift break.",
+  "rates": {
+    "seconds_per_m": 1,
+    "pick_s": 2,
+    "check_s": 2,
+    "tote_drop_s": 2,
+    "bench_sort_s": 2,
+    "totes": 4
+  },
+  "orders": [
+    {
+      "id": "K",
+      "revision": "1",
+      "due_s": 48,
+      "lines": [
+        {"sku": "Clip", "qty": 16}
+      ]
+    }
+  ],
+  "layouts": {
+    "Bench": {
+      "locations": {
+        "Clip": 13
+      }
+    }
+  },
+  "centers": {
+    "Line 1": {
+      "opens_s": 0,
+      "cycle_s": 20
+    }
+  },
+  "supply": {
+    "events": [
+      {
+        "id": "R",
+        "kind": "receive",
+        "sku": "Clip",
+        "lot": "A",
+        "qty": 16,
+        "at_s": 0
+      },
+      {
+        "id": "C",
+        "kind": "clear",
+        "sku": "Clip",
+        "lot": "A",
+        "qty": 16,
+        "at_s": 0,
+        "to": "reserve"
+      },
+      {
+        "id": "T",
+        "kind": "replenish",
+        "sku": "Clip",
+        "lot": "A",
+        "qty": 16,
+        "at_s": 0,
+        "duration_s": 8
+      }
+    ],
+    "replenisher_windows": [
+      [0, 3],
+      [15, 180]
+    ]
+  }
+}

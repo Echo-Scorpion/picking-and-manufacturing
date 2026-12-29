@@ -1,0 +1,33 @@
+{
+  "schema": "warehouse.v1",
+  "revision": "1",
+  "name": "Moved during picking",
+  "note": "Compare keeping a slot fixed with moving the same stock while a picker is walking. A missing item triggers another trip and a second check.",
+  "rates": {
+    "seconds_per_m": 1, "pick_s": 2, "tote_drop_s": 2,
+    "bench_sort_s": 2, "check_s": 2, "totes": 4
+  },
+  "orders": [
+    {"id": "K", "priority": 1, "due_s": 330, "lines": [{"sku": "Clip", "qty": 16}]}
+  ],
+  "supply": {
+    "events": [
+      {"id":"R","kind":"receive","at_s":0,"sku":"Clip","lot":"A","qty":16},
+      {"id":"C","kind":"clear","at_s":300,"sku":"Clip","lot":"A","qty":16}
+    ]
+  },
+  "layouts": {
+    "Fixed slot": {
+      "locations": {"Clip": 13},
+      "bins": [{"location": 13}, {"location": 5}, {"location": 1, "closed": true}]
+    },
+    "Move in flight": {
+      "locations": {"Clip": 13},
+      "storage": "chaotic",
+      "seed": 5,
+      "bins": [{"location": 13}, {"location": 5}, {"location": 1, "closed": true}],
+      "moves": [{"sku": "Clip", "at_s": 310, "labor_s": 4}]
+    }
+  },
+  "centers": {"Line 1": {"cycle_s": 20, "opens_s": 0}}
+}

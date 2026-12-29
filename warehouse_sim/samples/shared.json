@@ -1,0 +1,324 @@
+{
+  "schema": "warehouse.v1",
+  "revision": "1",
+  "name": "Shared floor",
+  "note": "Two pickers with limited cart loads, one bench and two work centers share a constrained floor. J2 requires a correction.",
+  "rates": {
+    "seconds_per_m": 1,
+    "pick_s": 2,
+    "check_s": 2,
+    "tote_drop_s": 2,
+    "bench_sort_s": 2,
+    "totes": 4
+  },
+  "orders": [
+    {
+      "id": "J1",
+      "due_s": 30,
+      "lines": [
+        {
+          "sku": "J1.1",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        },
+        {
+          "sku": "J1.2",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        }
+      ],
+      "center": "Line 1"
+    },
+    {
+      "id": "J2",
+      "due_s": 55,
+      "lines": [
+        {
+          "sku": "J2.1",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        },
+        {
+          "sku": "J2.2",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        }
+      ],
+      "center": "Line 2",
+      "correction_s": 6
+    },
+    {
+      "id": "J3",
+      "due_s": 85,
+      "lines": [
+        {
+          "sku": "J3.1",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        },
+        {
+          "sku": "J3.2",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        }
+      ],
+      "center": "Line 1"
+    },
+    {
+      "id": "J4",
+      "due_s": 110,
+      "lines": [
+        {
+          "sku": "J4.1",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        },
+        {
+          "sku": "J4.2",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        }
+      ],
+      "center": "Line 2"
+    },
+    {
+      "id": "J5",
+      "due_s": 130,
+      "lines": [
+        {
+          "sku": "J5.1",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        },
+        {
+          "sku": "J5.2",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        }
+      ],
+      "center": "Line 1",
+      "release_s": 35
+    },
+    {
+      "id": "J6",
+      "due_s": 140,
+      "lines": [
+        {
+          "sku": "J6.1",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        },
+        {
+          "sku": "J6.2",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        }
+      ],
+      "center": "Line 2",
+      "release_s": 35,
+      "requires": [
+        "J2"
+      ]
+    },
+    {
+      "id": "J7",
+      "due_s": 155,
+      "lines": [
+        {
+          "sku": "J7.1",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        },
+        {
+          "sku": "J7.2",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        }
+      ],
+      "center": "Line 1",
+      "release_s": 35
+    },
+    {
+      "id": "J8",
+      "due_s": 170,
+      "lines": [
+        {
+          "sku": "J8.1",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        },
+        {
+          "sku": "J8.2",
+          "qty": 1,
+          "weight_g": 1200,
+          "volume_ml": 1800
+        }
+      ],
+      "center": "Line 2",
+      "release_s": 35
+    }
+  ],
+  "layouts": {
+    "Front only": {
+      "locations": {
+        "J1.1": "A",
+        "J1.2": "B",
+        "J2.1": "X",
+        "J2.2": "Y",
+        "J3.1": "Z",
+        "J3.2": "A",
+        "J4.1": "B",
+        "J4.2": "X",
+        "J5.1": "Y",
+        "J5.2": "Z",
+        "J6.1": "A",
+        "J6.2": "B",
+        "J7.1": "X",
+        "J7.2": "Y",
+        "J8.1": "Z",
+        "J8.2": "A"
+      },
+      "network": {
+        "depot": "D",
+        "nodes": {
+          "D": [0, 0],
+          "X": [0, 2],
+          "A": [0, 10],
+          "B": [4, 10],
+          "Y": [4, 2],
+          "Z": [4, 0]
+        },
+        "edges": [
+          [
+            "D",
+            "X",
+            2
+          ],
+          [
+            "X",
+            "A",
+            8
+          ],
+          [
+            "Z",
+            "Y",
+            2
+          ],
+          [
+            "Y",
+            "B",
+            8
+          ],
+          [
+            "D",
+            "Z",
+            4
+          ]
+        ]
+      }
+    },
+    "Rear crossover": {
+      "locations": {
+        "J1.1": "A",
+        "J1.2": "B",
+        "J2.1": "X",
+        "J2.2": "Y",
+        "J3.1": "Z",
+        "J3.2": "A",
+        "J4.1": "B",
+        "J4.2": "X",
+        "J5.1": "Y",
+        "J5.2": "Z",
+        "J6.1": "A",
+        "J6.2": "B",
+        "J7.1": "X",
+        "J7.2": "Y",
+        "J8.1": "Z",
+        "J8.2": "A"
+      },
+      "network": {
+        "depot": "D",
+        "nodes": {
+          "D": [0, 0],
+          "X": [0, 2],
+          "A": [0, 10],
+          "B": [4, 10],
+          "Y": [4, 2],
+          "Z": [4, 0]
+        },
+        "edges": [
+          [
+            "D",
+            "X",
+            2
+          ],
+          [
+            "X",
+            "A",
+            8
+          ],
+          [
+            "Z",
+            "Y",
+            2
+          ],
+          [
+            "Y",
+            "B",
+            8
+          ],
+          [
+            "D",
+            "Z",
+            4
+          ],
+          [
+            "A",
+            "B",
+            4
+          ]
+        ]
+      }
+    }
+  },
+  "centers": {
+    "Line 1": {
+      "opens_s": 30,
+      "cycle_s": 20,
+      "windows": [
+        [30, 100],
+        [130, 600]
+      ],
+      "sequence": "ready"
+    },
+    "Line 2": {
+      "opens_s": 50,
+      "cycle_s": 30,
+      "sequence": "priority"
+    }
+  },
+  "pickers": 2,
+  "sorters": 1,
+  "exclusive_aisles": true,
+  "cart": {
+    "weight_g": 8000,
+    "volume_ml": 11500,
+    "max_orders": 3
+  },
+  "delivery_s": 3
+}

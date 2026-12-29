@@ -1,0 +1,62 @@
+{
+  "status": "simulated",
+  "methods": {
+    "individual": {
+      "walk_m": 128,
+      "finish_s": [
+        22,
+        40,
+        64,
+        90,
+        112,
+        126,
+        150,
+        176
+      ],
+      "elapsed_s": 176,
+      "late": [
+        "J8"
+      ]
+    },
+    "cluster": {
+      "walk_m": 40,
+      "finish_s": [
+        54,
+        56,
+        58,
+        60,
+        114,
+        116,
+        118,
+        120
+      ],
+      "elapsed_s": 120,
+      "late": [
+        "J1",
+        "J2"
+      ]
+    },
+    "batch": {
+      "walk_m": 20,
+      "finish_s": [
+        86,
+        88,
+        90,
+        92,
+        94,
+        96,
+        98,
+        100
+      ],
+      "elapsed_s": 100,
+      "late": [
+        "J1",
+        "J2",
+        "J3"
+      ]
+    }
+  },
+  "fastest": [
+    "batch"
+  ]
+}

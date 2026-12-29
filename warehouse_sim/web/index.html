@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#114e42">
+  <title>Kit readiness · Warehouse simulator</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/planner.css">
+  <script type="module" src="/planner.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to results</a>
+<header class="site">
+  <div class="shell bar">
+    <a href="#compare" class="brand"><img src="/mark.svg" alt="" width="36" height="36">Kit readiness</a>
+    <nav aria-label="Workspace">
+      <a href="#compare" data-page="compare">Comparison</a>
+      <a href="#stress" data-page="stress">Stress tests</a>
+      <a href="#evidence" data-page="evidence">Evidence</a>
+    </nav>
+    <div class="actions">
+      <span class="offline"><i></i> Local</span>
+      <button type="button" id="import" class="quiet" data-icon="upload">Import</button>
+      <input id="sourceFile" type="file" accept=".json,application/json" hidden>
+      <button type="button" id="export" class="outline" data-icon="download">Export study</button>
+    </div>
+  </div>
+</header>
+<main class="shell" id="main" tabindex="-1">
+  <section class="mast">
+    <div>
+      <div class="kicker"><span>Warehouse simulator</span><b>·</b><span id="basis">Modeled seconds</span></div>
+      <h1 id="pageTitle">Picking comparison</h1>
+      <p class="meta" id="summary">Loading the fictional examples…</p>
+    </div>
+    <div class="actions controls">
+      <label class="scenario-select"><span data-icon="layers" aria-hidden="true"></span>
+        <select id="sample" aria-label="Scenario"></select>
+      </label>
+      <button type="button" class="solid" id="edit" data-icon="tune">Edit scenario</button>
+    </div>
+  </section>
+  <div id="error" role="alert" class="notice error" hidden></div>
+  <div class="sr-only" id="status" role="status" aria-live="polite"></div>
+  <section id="plans" aria-label="Plans to compare"></section>
+  <section id="compare" aria-label="Current comparison">
+    <div id="comparisonMessage"></div>
+    <section class="metrics card" id="metrics" aria-label="Proposal versus baseline"></section>
+    <div class="visuals">
+      <section class="card chart">
+        <div class="panel-title">
+          <h2>Shift timeline</h2>
+          <div class="legend">
+            <span><i class="key work"></i>Working</span><span><i class="key starved"></i>Starved</span>
+            <span><i class="key closed"></i>Unavailable</span>
+          </div>
+        </div>
+        <div id="timeline"></div>
+        <div id="explanation"></div>
+      </section>
+      <section class="card map">
+        <div class="panel-title">
+          <h2>Pick route</h2>
+          <div class="segmented" id="mapPlan" role="group" aria-label="Map plan">
+            <button data-map="0">Baseline</button><button data-map="1">Proposal</button>
+          </div>
+        </div>
+        <div id="route"></div>
+      </section>
+    </div>
+    <section class="card table-panel">
+      <div class="panel-title">
+        <h2>Kit handoffs <span id="jobCount" class="count"></span></h2>
+        <div class="actions">
+          <label class="search"><span data-icon="search"></span><input id="find" type="search" placeholder="Find a job" aria-label="Find a job"></label>
+          <select id="filter" aria-label="Show jobs">
+            <option value="all">All jobs</option><option value="exceptions">Exceptions</option><option value="priority">Urgent only</option>
+          </select>
+        </div>
+      </div>
+      <div id="jobs" class="scroll"></div>
+    </section>
+    <section id="material"></section>
+  </section>
+  <section hidden id="stress" class="page-section" aria-label="Stress tests">
+    <div class="card experiment">
+      <div>
+        <h2>Test every trip</h2>
+        <p>Delay one proposal trip at a time. Check every kit deadline and the resulting work-center wait.</p>
+      </div>
+      <div class="actions">
+        <label>Delay per test (s)<input id="shock" type="number" min="0" max="86400" value="2"></label>
+        <button id="runStress" class="solid" data-icon="play">Run tests</button>
+      </div>
+    </div>
+    <div id="stressResult" aria-live="polite"></div>
+    <section class="card experiment">
+      <div><h2>Search for safer groups</h2>
+        <p>Use one picker on the proposed layout. Require zero misses and cap starvation, including delays. Screen up to 256 consecutive groupings.</p>
+      </div>
+      <div class="actions">
+        <label>Idle limit (s)<input id="idle" type="number" min="0" value="6"></label>
+        <button id="runSearch" class="outline" data-icon="search">Find groups</button>
+      </div>
+    </section>
+    <div id="searchResult" aria-live="polite"></div>
+    <section class="card experiment">
+      <div><h2>Find a crossover</h2><p>Compare individual, cluster and batch policies on the proposed layout as one assumption changes.</p></div>
+      <div class="actions">
+        <select id="variable" aria-label="Factor to vary">
+          <option value="bench_sort_s">Bench sort time</option><option value="tote_drop_s">Tote handling</option>
+          <option value="cycle_s">Machine cycle</option>
+        </select>
+        <button id="runSweep" class="outline" data-icon="chart">Compare</button>
+      </div>
+    </section>
+    <div id="sweepResult" aria-live="polite"></div>
+    <section class="card experiment">
+      <div><h2>Resequence production</h2><p>Keep the proposed handoffs. Use optional OR-Tools to minimize the last finish within staffed windows. Check the result against the original schedule.</p></div>
+      <button id="runSequence" class="outline" data-icon="clock">Test sequence</button>
+    </section>
+    <div id="sequenceResult" aria-live="polite"></div>
+  </section>
+  <section hidden id="evidence" class="page-section" aria-label="Reported observations">
+    <div class="notice info">Reports are separate from simulations. Use fictional records here. Nothing is uploaded to an external service.</div>
+    <section class="card experiment">
+      <div><h2>Paired floor trials</h2>
+        <p>Use two rows per block, one current and one candidate. Include every final check, correction and handoff.</p>
+        <a href="/trials.csv" download="trials.csv">Download block CSV</a> ·
+        <a href="/intervals.csv" download="intervals.csv">Download timing sheet</a>
+      </div>
+      <div><input id="trialFile" type="file" accept=".csv,text/csv" hidden><button id="importTrials" class="solid" data-icon="upload">Read trial CSV</button></div>
+    </section>
+    <div id="trialResult" aria-live="polite"></div>
+    <section class="card experiment">
+      <div><h2>Verify a reported handoff</h2>
+        <p>Check reservations, lots, revisions and final check records against the selected scenario. Try the Held stock example with its fictional handoff.</p>
+        <a href="/handoffs.json" download="handoffs.json">Download fictional handoff</a>
+      </div>
+      <div class="actions">
+        <input id="proofFile" type="file" accept=".json,application/json" hidden>
+        <button id="tryProof" class="quiet">Try example</button>
+        <button id="importProof" class="outline" data-icon="upload">Read evidence</button>
+      </div>
+    </section>
+    <div id="proofResult" aria-live="polite"></div>
+  </section>
+  <footer><span>Warehouse Picking &amp; Manufacturing Simulator</span>
+    <button class="quiet" id="help" data-icon="info">How to read this study</button>
+  </footer>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <form method="dialog" id="editorForm">
+    <div class="drawer-title"><h2 id="editorTitle">Edit scenario</h2><button type="button" class="icon" data-close aria-label="Close editor" data-icon="close"></button></div>
+    <div class="drawer-content">
+      <div class="segmented wide" role="group" aria-label="Editor">
+        <button type="button" id="simpleTab">Assumptions</button><button type="button" id="jsonTab">Full JSON</button>
+      </div>
+      <div id="fields"></div>
+      <div hidden id="advanced">
+        <p>Edit the scenario and both plans. All times are modeled seconds. Apply to validate the comparison.</p>
+        <textarea aria-label="Scenario JSON" id="json" spellcheck="false"></textarea>
+      </div>
+      <div class="notice error" id="editError" role="alert" hidden></div>
+    </div>
+    <div class="drawer-actions"><button class="quiet" type="button" data-close>Cancel</button><button class="solid" type="submit" id="apply">Apply and compare</button></div>
+  </form>
+</dialog>
+<dialog id="detail" aria-labelledby="detailTitle">
+  <div class="drawer-title"><h2 id="detailTitle">Job details</h2><button class="icon" data-icon="close" data-close aria-label="Close details"></button></div>
+  <div class="drawer-content" id="detailBody"></div>
+</dialog>
+</body></html>

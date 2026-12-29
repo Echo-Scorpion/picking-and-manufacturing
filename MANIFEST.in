@@ -1,0 +1,9 @@
+include .gitattributes .gitignore LICENSE NOTICE README.md CONTRIBUTING.md SECURITY.md SPEC.md
+include app.py verify.py Start?planner.cmd build-tools.txt
+include docs/guide.md docs/scenarios.md docs/evidence.md docs/verification.md
+include examples/*/input.json expected/*.json
+include tests/__init__.py tests/test_*.py
+include tools/__init__.py tools/acceptance.py tools/check_browser.py tools/check_extras.py
+include tools/check_package.py tools/package.py
+include .github/workflows/checks.yml .github/pull_request_template.md
+include .github/ISSUE_TEMPLATE/bug_report.md .github/ISSUE_TEMPLATE/feature_request.md

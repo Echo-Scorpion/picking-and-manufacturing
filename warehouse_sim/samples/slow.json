@@ -1,0 +1,128 @@
+{
+  "schema": "warehouse.v1",
+  "revision": "1",
+  "name": "Slow sorting",
+  "note": "Sorting at the bench takes eight modeled seconds per pick. Compare one bulk batch against four-tote picking.",
+  "rates": {
+    "seconds_per_m": 1,
+    "pick_s": 2,
+    "check_s": 2,
+    "tote_drop_s": 2,
+    "bench_sort_s": 8,
+    "totes": 4
+  },
+  "orders": [
+    {
+      "id": "J1",
+      "due_s": 30,
+      "lines": [
+        {"sku": "J1.1", "qty": 1},
+        {"sku": "J1.2", "qty": 1}
+      ]
+    },
+    {
+      "id": "J2",
+      "due_s": 55,
+      "lines": [
+        {"sku": "J2.1", "qty": 1},
+        {"sku": "J2.2", "qty": 1}
+      ]
+    },
+    {
+      "id": "J3",
+      "due_s": 85,
+      "lines": [
+        {"sku": "J3.1", "qty": 1},
+        {"sku": "J3.2", "qty": 1}
+      ]
+    },
+    {
+      "id": "J4",
+      "due_s": 110,
+      "lines": [
+        {"sku": "J4.1", "qty": 1},
+        {"sku": "J4.2", "qty": 1}
+      ]
+    },
+    {
+      "id": "J5",
+      "due_s": 130,
+      "lines": [
+        {"sku": "J5.1", "qty": 1},
+        {"sku": "J5.2", "qty": 1}
+      ]
+    },
+    {
+      "id": "J6",
+      "due_s": 140,
+      "lines": [
+        {"sku": "J6.1", "qty": 1},
+        {"sku": "J6.2", "qty": 1}
+      ]
+    },
+    {
+      "id": "J7",
+      "due_s": 155,
+      "lines": [
+        {"sku": "J7.1", "qty": 1},
+        {"sku": "J7.2", "qty": 1}
+      ]
+    },
+    {
+      "id": "J8",
+      "due_s": 170,
+      "lines": [
+        {"sku": "J8.1", "qty": 1},
+        {"sku": "J8.2", "qty": 1}
+      ]
+    }
+  ],
+  "layouts": {
+    "Current": {
+      "locations": {
+        "J1.1": 2,
+        "J1.2": 8,
+        "J2.1": 1,
+        "J2.2": 6,
+        "J3.1": 3,
+        "J3.2": 9,
+        "J4.1": 2,
+        "J4.2": 10,
+        "J5.1": 7,
+        "J5.2": 8,
+        "J6.1": 3,
+        "J6.2": 4,
+        "J7.1": 5,
+        "J7.2": 9,
+        "J8.1": 4,
+        "J8.2": 10
+      }
+    },
+    "Near slot": {
+      "locations": {
+        "J1.1": 2,
+        "J1.2": 6,
+        "J2.1": 1,
+        "J2.2": 6,
+        "J3.1": 3,
+        "J3.2": 9,
+        "J4.1": 2,
+        "J4.2": 10,
+        "J5.1": 7,
+        "J5.2": 8,
+        "J6.1": 3,
+        "J6.2": 4,
+        "J7.1": 5,
+        "J7.2": 9,
+        "J8.1": 4,
+        "J8.2": 10
+      }
+    }
+  },
+  "centers": {
+    "Line 1": {
+      "opens_s": 30,
+      "cycle_s": 20
+    }
+  }
+}

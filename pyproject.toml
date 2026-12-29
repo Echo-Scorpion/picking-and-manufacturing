@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77", "wheel>=0.45"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "warehouse-kit-simulator"
+version = "1.0.0"
+description = "Offline simulator for warehouse picking, checked kit handoff and work-center readiness"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Echo-Scorpion"}]
+keywords = ["warehouse", "order-picking", "manufacturing", "simulation", "scheduling"]
+classifiers = [
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Echo-Scorpion/picking-and-manufacturing"
+Documentation = "https://github.com/Echo-Scorpion/picking-and-manufacturing/blob/main/docs/guide.md"
+Issues = "https://github.com/Echo-Scorpion/picking-and-manufacturing/issues"
+
+[project.optional-dependencies]
+solver = ["ortools==9.15.6755"]
+reference = ["simpy==4.1.2"]
+browser = ["playwright>=1.56,<2"]
+
+[project.scripts]
+warehouse-sim = "warehouse_sim.cli:main"
+warehouse-case = "warehouse_sim.cli:packet_main"
+
+[tool.setuptools]
+packages = ["warehouse_sim"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+warehouse_sim = [
+    "web/index.html", "web/mark.svg", "web/planner.css",
+    "web/planner.js", "web/editor.js", "web/elements.js", "web/charts.js",
+    "web/experiments.js", "web/handoffs.js",
+    "samples/eight.json", "samples/slow.json", "samples/crossing.json",
+    "samples/rush.json", "samples/shared.json", "samples/stock.json",
+    "samples/storage.json", "samples/refill.json", "samples/handoffs.json",
+    "samples/recovery.json",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100

@@ -1,0 +1,125 @@
+{
+  "schema": "warehouse.v1",
+  "revision": "1",
+  "name": "Two aisles",
+  "note": "Use the same job and compare walking back to the front with taking the rear crossover.",
+  "rates": {
+    "seconds_per_m": 1,
+    "pick_s": 2,
+    "check_s": 2,
+    "tote_drop_s": 2,
+    "bench_sort_s": 2,
+    "totes": 4
+  },
+  "orders": [
+    {
+      "id": "K",
+      "due_s": 40,
+      "lines": [
+        {"sku": "a", "qty": 1},
+        {"sku": "b", "qty": 1}
+      ]
+    }
+  ],
+  "layouts": {
+    "Front only": {
+      "locations": {
+        "a": "A",
+        "b": "B"
+      },
+      "network": {
+        "depot": "D",
+        "nodes": {
+          "D": [0, 0],
+          "X": [0, 2],
+          "A": [0, 10],
+          "B": [4, 10],
+          "Y": [4, 2],
+          "Z": [4, 0]
+        },
+        "edges": [
+          [
+            "D",
+            "X",
+            2
+          ],
+          [
+            "X",
+            "A",
+            8
+          ],
+          [
+            "Z",
+            "Y",
+            2
+          ],
+          [
+            "Y",
+            "B",
+            8
+          ],
+          [
+            "D",
+            "Z",
+            4
+          ]
+        ]
+      }
+    },
+    "Rear crossover": {
+      "locations": {
+        "a": "A",
+        "b": "B"
+      },
+      "network": {
+        "depot": "D",
+        "nodes": {
+          "D": [0, 0],
+          "X": [0, 2],
+          "A": [0, 10],
+          "B": [4, 10],
+          "Y": [4, 2],
+          "Z": [4, 0]
+        },
+        "edges": [
+          [
+            "D",
+            "X",
+            2
+          ],
+          [
+            "X",
+            "A",
+            8
+          ],
+          [
+            "Z",
+            "Y",
+            2
+          ],
+          [
+            "Y",
+            "B",
+            8
+          ],
+          [
+            "D",
+            "Z",
+            4
+          ],
+          [
+            "A",
+            "B",
+            4
+          ]
+        ]
+      }
+    }
+  },
+  "centers": {
+    "Line 1": {
+      "opens_s": 40,
+      "cycle_s": 20
+    }
+  }
+}
