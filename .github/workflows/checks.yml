@@ -1,7 +1,9 @@
 name: Offline simulator checks
 
-# Manual verification only. No artifacts are uploaded.
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
     inputs:
       check_extras:
@@ -14,6 +16,11 @@ permissions:
 
 jobs:
   reference:
+    # Require explicit public visibility before expanding the automatic matrix.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      ((github.event_name == 'push' || github.event_name == 'pull_request') &&
+       github.event.repository.visibility == 'public')
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -39,7 +46,7 @@ jobs:
 
   optional:
     needs: reference
-    if: inputs.check_extras
+    if: github.event_name == 'workflow_dispatch' && inputs.check_extras
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
