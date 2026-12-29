@@ -1,5 +1,7 @@
 # Warehouse Picking & Manufacturing Simulator
 
+[![Offline simulator checks on main](https://github.com/Echo-Scorpion/picking-and-manufacturing/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Echo-Scorpion/picking-and-manufacturing/actions/workflows/checks.yml) · [Apache-2.0](LICENSE)
+
 **Can a shorter route leave more jobs waiting for material?** Yes. In the fictional eight-job study, a single bulk trip cuts walking from 128 m to 20 m. Its sort delays the first verified kit until modeled second 86. A machine ready at 30 waits 56 seconds for that kit.
 
 Use this offline planner to compare two layouts or picking policies under the same demand, staffing and manufacturing schedule. Inspect each checked handoff and machine interval, delay a trip, try a rush order or test a proposed shelf move. No external account or ERP connection is required.
@@ -32,7 +34,15 @@ python -m warehouse_sim serve --open
 
 The terminal prints a local address if your browser does not open. Ctrl+C stops the server. The app stores no scenarios on the server. Use **Export study** before reloading and **Import** to recompute it. Use fictional or properly de-identified inputs.
 
-Choose **Eight jobs**. A is the baseline and B is the proposal. The large figures show B. Select the striped wait on Line 1 and open **Inspect**. The line could start J3 at 70, travel ends at 72 and its check ends at 74. Those four seconds count as starvation. A checked kit waiting for a busy machine contributes to kit queue instead. In **Stress tests**, choose **Run tests** to delay each trip separately.
+Choose **Eight jobs**. A is the baseline and B is the proposal. The large figures show B. Select the striped wait on Line 1 and open **Inspect** to follow job J3.
+
+| Modeled second | What happens in plan B | Time Line 1 has waited for J3 |
+| ---: | --- | ---: |
+| 70 | Line 1 is ready. The kit is still in transit. | 0 s |
+| 72 | Travel ends. The final kit check begins. | 2 s |
+| 74 | The kit passes inspection and Line 1 starts J3. | 4 s |
+
+All four seconds count as starvation. A checked kit waiting for a busy machine contributes to kit queue instead. In **Stress tests**, choose **Run tests** to delay each trip separately. Follow the [comparison exercise](docs/guide.md#independent-acceptance-exercise) to separate the effect of moving one part from the effect of changing the picking policy.
 
 Start with [the planner walkthrough](docs/guide.md), [scenario and API reference](docs/scenarios.md), [observation and evidence formats](docs/evidence.md) or [verification and packaging](docs/verification.md).
 
@@ -123,7 +133,9 @@ python -m unittest discover -s tests
 
 ## Integration and distribution
 
-The optional extras are OR-Tools for routing and scheduling, SimPy for an independent queue replay and Playwright for browser checks. The planner retains a feasible policy if the optional solver is unavailable. The [verification guide](docs/verification.md) includes the offline source kit, standalone Python application, wheel and local acceptance commands.
+The default CI runs the core checks on Windows and Linux with Python 3.13 and 3.14. The [optional checks](docs/verification.md#optional-checks) use OR-Tools for routing and scheduling, SimPy for an independent queue replay and Playwright for the browser. They run separately on request. The planner retains a feasible policy if the optional solver is unavailable.
+
+The [verification guide](docs/verification.md) includes the offline source kit, standalone Python application, wheel and local acceptance commands.
 
 All sample orders, layouts, supply events and reported records in this repository are fictional. [SimPy](https://simpy.readthedocs.io/en/latest/) and [OR-Tools routing](https://developers.google.com/optimization/routing) provide background. See [dependency and data attribution](docs/verification.md#dependencies-and-data) for the optional tools.
 
