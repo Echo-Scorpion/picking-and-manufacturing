@@ -2,6 +2,8 @@
 
 Start with the [one-kit example](README.md#try-one-kit). It takes one picker through a route, a final check and a machine start. For a first change, try to express a decision that a planner could check by hand.
 
+The [code of conduct](https://github.com/Echo-Scorpion/picking-and-manufacturing/blob/main/CODE_OF_CONDUCT.md) covers scenario discussions, issue reports and reviews.
+
 ## Report a problem or suggest a change
 
 Search existing issues first. Include a minimal **fictional** input, the command or planner steps, the expected decision, what happened and your Python and operating system versions. For a browser issue, include the browser and viewport size. Keep identifying details, operational exports and customer data out of the report. Follow [SECURITY.md](SECURITY.md) for sensitive concerns.
